@@ -217,7 +217,7 @@ export function Pipeline() {
         <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
             <span className="sys-tag text-precision-400">the 10-second tour</span>
-            <h2 className="mt-3 text-[30px] font-bold tracking-tight text-alabaster sm:text-[36px]">
+            <h2 className="mt-3 text-balance text-[30px] font-bold tracking-tight text-alabaster sm:text-[36px]">
               One lifecycle. Four instruments.
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-mist">
@@ -226,7 +226,7 @@ export function Pipeline() {
             </p>
           </div>
           <div className="flex flex-col items-start gap-2 lg:items-end">
-            <span className="sys-tag text-mist-dark">viewing lens · uilora selector</span>
+            <span className="sys-tag text-mist-dark">viewing lens</span>
             <PillSegmented
               aria-label="Select a role lens"
               options={ROLES.map((r) => ({ id: r.id, label: r.label }))}
@@ -322,7 +322,7 @@ export function Pipeline() {
             {/* Right: the instrument */}
             <div ref={previewRef} className="bg-obsidian-900/45 p-6 lg:p-8">
               <div className="mb-4 flex items-center justify-between">
-                <span className="sys-tag text-mist-dark">live state</span>
+                <span className="sys-tag text-mist-dark">simulated state</span>
                 <div className="flex gap-2">
                   <KokonutQuickAction icon={<Radar className="size-3.5" />}>Scan</KokonutQuickAction>
                   <KokonutQuickAction icon={<ShieldCheck className="size-3.5" />}>Audit</KokonutQuickAction>

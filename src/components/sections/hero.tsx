@@ -3,9 +3,10 @@
 /**
  * Band 1 — Hero (the 10-second pitch).
  * Left: one headline, one line of value, two CTAs, three KPI chips.
- * Right: floating telemetry panel with the three.js signal canvas, live
- * Kokonut status pills and a compact command bar. Entrance choreography
- * by Anime.js (isolated refs, cleanup, prefers-reduced-motion aware).
+ * Right: floating product-preview panel with the three.js signal canvas,
+ * Kokonut status pills and a compact command bar — all figures are
+ * simulated demo data, labeled as such in the panel. Entrance
+ * choreography by Anime.js (isolated refs, cleanup, reduced-motion aware).
  */
 
 import { useEffect, useRef } from "react";
@@ -54,14 +55,11 @@ export function Hero() {
   return (
     <section
       ref={root}
-      id="top"
       className="relative overflow-hidden pt-28 pb-16 sm:pt-32 lg:pb-24"
     >
-      {/* Backdrop: faint blueprint grid + two restrained glows */}
+      {/* Backdrop: faint blueprint grid */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-grid-faint [mask-image:radial-gradient(ellipse_75%_65%_at_50%_35%,black,transparent)]" />
-        <div className="absolute -top-40 -left-40 size-[560px] glow-cyan" />
-        <div className="absolute -right-52 bottom-0 size-[520px] glow-teal" />
       </div>
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-[1.05fr_0.95fr]">
@@ -72,8 +70,8 @@ export function Hero() {
             {HERO.systemTag}
           </span>
 
-          <h1 className="max-w-[13ch] text-[44px] leading-[1.04] font-extrabold tracking-tight text-alabaster sm:text-[58px]">
-            Enterprise <span className="text-glow-cyan">AI</span> for Drug Safety
+          <h1 className="max-w-[13ch] text-balance text-[44px] leading-[1.04] font-extrabold tracking-tight text-alabaster sm:text-[58px]">
+            Enterprise <span className="text-precision-400">AI</span> for Drug Safety
           </h1>
 
           <p className="max-w-[46ch] text-[16.5px] leading-relaxed text-mist">
@@ -120,15 +118,15 @@ export function Hero() {
           data-hero-panel
           className="panel relative overflow-hidden rounded-2xl"
           role="img"
-          aria-label="RxLogix live telemetry preview: case intake and validated safety signals"
+          aria-label="RxLogix product preview — simulated case intake and safety signal data"
         >
           {/* Panel header */}
           <div className="flex items-center justify-between gap-2 border-b border-hairline px-4 py-3">
             <div className="flex min-w-0 items-center gap-2">
-              <KokonutStatusPill label="Case Intake · Live" tone="cyan" busy />
-              <KokonutStatusPill label="Signal Validated" tone="teal" />
+              <KokonutStatusPill label="Case intake · demo" tone="cyan" busy />
+              <KokonutStatusPill label="Signal validated" tone="teal" />
             </div>
-            <span className="sys-tag hidden text-mist-dark sm:block">telemetry</span>
+            <span className="sys-tag text-mist-dark">simulated data</span>
           </div>
 
           {/* 3D signal canvas */}

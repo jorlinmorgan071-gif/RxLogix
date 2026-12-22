@@ -107,9 +107,9 @@ export function Outcomes() {
       <div className="mx-auto max-w-6xl px-5">
         <div className="mb-10 max-w-xl">
           <span className="sys-tag text-verified-400">visual proof</span>
-          <h2 className="mt-3 text-[30px] font-bold tracking-tight text-alabaster sm:text-[36px]">
+            <h2 className="mt-3 text-balance text-[30px] font-bold tracking-tight text-alabaster sm:text-[36px]">
             Outcomes your auditors can trace.
-          </h2>
+            </h2>
           <p className="mt-3 text-[15px] leading-relaxed text-mist">
             Three numbers a safety executive actually asks about — each backed
             by the instrument that produces it.

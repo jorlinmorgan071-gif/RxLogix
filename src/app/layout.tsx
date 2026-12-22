@@ -14,8 +14,14 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
+const SITE_URL = "https://rxlogix.example.com"; // [TODO: replace with the final deployed domain]
+
 export const metadata: Metadata = {
-  title: "RxLogix — Enterprise AI for Drug Safety",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "RxLogix — Enterprise AI for Drug Safety",
+    template: "%s",
+  },
   description:
     "One pharmacovigilance platform from case intake to regulatory submission. AI-ranked signals, traceable compliance, on-time submissions — in hours, not weeks.",
   applicationName: "RxLogix",
@@ -27,6 +33,31 @@ export const metadata: Metadata = {
     "regulatory compliance",
     "AI",
   ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "RxLogix",
+    title: "RxLogix — Enterprise AI for Drug Safety",
+    description:
+      "One pharmacovigilance platform from case intake to regulatory submission — signals surfaced in hours, not weeks.",
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "RxLogix — Enterprise AI for Drug Safety",
+    description:
+      "One pharmacovigilance platform from case intake to regulatory submission — signals surfaced in hours, not weeks.",
+  },
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "RxLogix Corporation",
+  url: "https://rxlogix.com",
+  email: "info@rxlogix.com",
+  description:
+    "Enterprise pharmacovigilance and drug safety software platform.",
 };
 
 export const viewport: Viewport = {
@@ -42,7 +73,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${jakarta.variable} ${jetbrains.variable}`}>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        {children}
+        <script
+          type="application/ld+json"
+          // Static, first-party JSON-LD — no external request.
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+      </body>
     </html>
   );
 }

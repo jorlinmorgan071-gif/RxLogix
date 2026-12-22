@@ -28,7 +28,7 @@ export function TrustStrip() {
         <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
             <span className="sys-tag text-amber-warm">enterprise trust</span>
-            <h2 className="mt-3 text-[30px] font-bold tracking-tight text-alabaster sm:text-[36px]">
+            <h2 className="mt-3 text-balance text-[30px] font-bold tracking-tight text-alabaster sm:text-[36px]">
               Regulator-ready by design.
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-mist">
@@ -60,7 +60,7 @@ export function TrustStrip() {
               })}
             </ul>
             <p className="mt-4 font-mono text-[10px] text-mist-dark">
-              Readiness categories shown — map certifications to the official brief before submission.
+              Capability alignment targets — not third-party certifications.
             </p>
           </div>
 
@@ -80,7 +80,7 @@ export function TrustStrip() {
 
         {/* Client proof marquee — Magic UI */}
         <div className="mt-8">
-          <p className="sys-tag mb-3 text-center text-mist-dark">client proof · placeholder roster</p>
+          <p className="sys-tag mb-3 text-center text-mist-dark">who it serves · organization types</p>
           <div className="panel-flat rounded-2xl">
             <Marquee pauseOnHover className="[--duration:34s] py-4" role="region" aria-label="Client types served">
               {CLIENT_PROOF.map((c) => (
@@ -94,7 +94,7 @@ export function TrustStrip() {
               ))}
             </Marquee>
             <p className="border-t border-hairline px-4 py-2.5 text-center font-mono text-[10px] text-mist-dark">
-              Client references are placeholders pending clearance — replace with cleared logos before submission.
+              Illustrative organization types RxLogix serves — not client references.
             </p>
           </div>
         </div>

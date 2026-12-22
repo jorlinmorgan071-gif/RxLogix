@@ -20,7 +20,10 @@
   --color-amber-warm: #f59e0b;
   --color-alabaster: #f8fafc;
   --color-mist: #94a3b8;
-  --color-mist-dark: #64748b;
+  /* Lifted from #64748b to #7e93ad: the old value failed WCAG AA (4.5:1)
+     for small text on panel surfaces (≈3.6:1 on #111b2b). #7e93ad holds
+     ≥5:1 on every surface in the system. */
+  --color-mist-dark: #7e93ad;
 
   /* Hairline + panel shadows */
   --color-hairline: rgba(125, 211, 252, 0.18);
@@ -133,13 +136,9 @@ body {
   background-size: 44px 44px;
 }
 
-/* Radial glows used sparingly behind key surfaces */
+/* Radial glow — reserved for the single conversion surface (footer CTA) */
 @utility glow-cyan {
   background: radial-gradient(closest-side, rgba(56, 189, 248, 0.14), transparent 70%);
-}
-
-@utility glow-teal {
-  background: radial-gradient(closest-side, rgba(45, 212, 191, 0.12), transparent 70%);
 }
 
 /* Compact mono system tag (JetBrains Mono) */
@@ -148,14 +147,6 @@ body {
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-
-/* Text gradient for headline emphasis */
-@utility text-glow-cyan {
-  background: linear-gradient(120deg, #f8fafc 20%, #7dd3fc 55%, #38bdf8 90%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 /* Reduced motion: calm everything, keep content visible */

@@ -1,28 +1,45 @@
 /**
  * RxLogix contest site — single source of truth for copy and metrics.
  *
- * NOTE ON METRICS: no verified metrics were present in the attached contest
- * brief (the attachment contained the submission repo + token only). Every
- * quantitative claim below is an ILLUSTRATIVE PLACEHOLDER flagged with an
- * asterisk and must be replaced with verified figures from the official
- * RxLogix brief before contest submission.
+ * TRUTH-IN-ADVERTISING RULES (see LAUNCH.md):
+ * 1. No verified metrics were present in the attached contest brief (the
+ *    attachment contained the submission repo + token only). Every
+ *    quantitative claim is an ILLUSTRATIVE PLACEHOLDER flagged with an
+ *    asterisk and must be replaced with verified figures from the official
+ *    RxLogix brief before contest submission.
+ * 2. Telemetry figures shown in the UI are SIMULATED demo data; every band
+ *    that shows them carries a visible disclosure line.
+ * 3. Contact details below were verified against RxLogix's public website
+ *    (rxlogix.com) in Dec 2026. The mailing address / phone are pending
+ *    client confirmation — see the [TODO] list in LAUNCH.md.
  */
 
 export const BRAND = {
   name: "RxLogix",
+  legalName: "RxLogix Corporation",
   tagline: "Enterprise AI for Drug Safety",
   location: "Miami Beach, FL, USA",
   platformName: "RxLogix Safety Intelligence Platform",
+} as const;
+
+/** Verified against rxlogix.com (product info / sales / privacy contacts). */
+export const CONTACT = {
+  emailInfo: "info@rxlogix.com",
+  emailSales: "sales@rxlogix.com",
+  emailPrivacy: "dpo@rxlogix.com",
+  officialSite: "https://rxlogix.com",
+  officialPrivacy: "https://rxlogix.com/rxlogix-privacy-policy",
 } as const;
 
 export const NAV_LINKS = [
   { label: "Platform", href: "#platform" },
   { label: "Outcomes", href: "#outcomes" },
   { label: "Trust", href: "#trust" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 export const HERO = {
-  systemTag: "PV-SUITE // v4.2 · AGENTIC AI",
+  systemTag: "RxLogix Safety Suite · product preview",
   headline: "Enterprise AI for Drug Safety",
   subhead:
     "One platform from case intake to regulatory submission — signals surfaced in hours, not weeks.",
@@ -182,22 +199,30 @@ export const OUTCOMES = [
   },
 ] as const;
 
+/**
+ * Capability framing only — NOT certification claims. Each label describes a
+ * design target; certified status must be confirmed with RxLogix before any
+ * compliance claim is published (see LAUNCH.md TODO list).
+ */
 export const TRUST_BADGES = [
-  { id: "gxp", label: "GxP validated", hint: "Quality-managed environment" },
-  { id: "part11", label: "21 CFR Part 11", hint: "Electronic records & signatures" },
+  { id: "gxp", label: "GxP-aligned", hint: "Workflows built for GxP expectations" },
+  { id: "part11", label: "21 CFR Part 11 controls", hint: "Electronic records & signatures" },
   { id: "e2b", label: "ICH E2B(R3)", hint: "Standard case exchange" },
-  { id: "gvp", label: "GVP Modules VI–IX", hint: "EU good pharmacovigilance practices" },
-  { id: "gdpr", label: "GDPR", hint: "Data privacy by design" },
+  { id: "gvp", label: "GVP-aligned", hint: "EU good pharmacovigilance practices" },
+  { id: "gdpr", label: "GDPR-aware", hint: "Privacy-by-design data handling" },
 ] as const;
 
 export const SECURITY_POSTURE = [
   { label: "Encryption", value: "At rest & in transit" },
   { label: "Access control", value: "Role-based, least privilege" },
-  { label: "Audit logging", value: "Immutable, inspectable" },
+  { label: "Audit logging", value: "Inspectable, exportable" },
   { label: "Data residency", value: "Client-selectable regions" },
 ] as const;
 
-/** Placeholder client proof — replace with cleared client references before submission. */
+/**
+ * Illustrative roster of the ORGANIZATION TYPES RxLogix serves — not client
+ * references. Never present as named customers without written clearance.
+ */
 export const CLIENT_PROOF = [
   "Top-20 Global Pharma",
   "US Specialty Biopharma",
@@ -215,5 +240,12 @@ export const FOOTER_LINKS = [
   { label: "Platform", href: "#platform" },
   { label: "Outcomes", href: "#outcomes" },
   { label: "Trust & Compliance", href: "#trust" },
-  { label: "Request Demo", href: "#cta" },
+  { label: "Contact", href: "/contact" },
+] as const;
+
+export const LEGAL_LINKS = [
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
+  { label: "Cookies", href: "/cookies" },
+  { label: "Accessibility", href: "/accessibility" },
 ] as const;
