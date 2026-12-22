@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   RxLogix — Clinical Precision Luxury design tokens
+   Canvas: Deep Clinical Obsidian · Panels: Slate Graphite
+   Accents: Precision Cyan / Verified Teal / Warm Amber (sparing)
+--------------------------------------------------------------------------- */
+@theme {
+  /* Brand palette */
+  --color-obsidian-950: #070b12;
+  --color-obsidian-900: #0c1320;
+  --color-obsidian-800: #101a2b;
+  --color-graphite-800: #111b2b;
+  --color-graphite-700: #16233a;
+  --color-precision-500: #38bdf8;
+  --color-precision-400: #5cc9fa;
+  --color-precision-600: #0ea5e9;
+  --color-verified-500: #2dd4bf;
+  --color-verified-400: #5eead4;
+  --color-amber-warm: #f59e0b;
+  --color-alabaster: #f8fafc;
+  --color-mist: #94a3b8;
+  --color-mist-dark: #64748b;
+
+  /* Hairline + panel shadows */
+  --color-hairline: rgba(125, 211, 252, 0.18);
+  --color-hairline-strong: rgba(125, 211, 252, 0.32);
+  --color-hairline-teal: rgba(45, 212, 191, 0.22);
+
+  /* Fonts (wired to next/font variables in layout.tsx) */
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
+
+  /* Motion */
+  --animate-marquee: marquee var(--duration) linear infinite;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  --animate-pulse-soft: pulse-soft 2.6s ease-in-out infinite;
+  --animate-scan: scan 5s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes marquee-vertical {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      opacity: 0.45;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  @keyframes scan {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(400%);
+    }
+  }
+}
+
+/* Base -------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-obsidian-950);
+  color: var(--color-alabaster);
+  font-feature-settings: "tnum" 1; /* tabular numerals for metrics */
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.28);
+  color: #f8fafc;
+}
+
+/* Slim clinical scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #070b12;
+}
+::-webkit-scrollbar-thumb {
+  background: #1b2942;
+  border-radius: 8px;
+  border: 2px solid #070b12;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #24365a;
+}
+
+/* ---------------------------------------------------------------------------
+   Utilities
+--------------------------------------------------------------------------- */
+
+/* Hairline-bordered floating panel (the site's signature surface) */
+@utility panel {
+  background: linear-gradient(180deg, #111b2b 0%, #0e1727 100%);
+  border: 1px solid var(--color-hairline);
+  box-shadow:
+    0 1px 0 0 rgba(248, 250, 252, 0.04) inset,
+    0 24px 48px -12px rgba(2, 6, 16, 0.85),
+    0 4px 12px -4px rgba(2, 6, 16, 0.6);
+}
+
+@utility panel-flat {
+  background: #0e1727;
+  border: 1px solid var(--color-hairline);
+  box-shadow: 0 12px 32px -16px rgba(2, 6, 16, 0.8);
+}
+
+/* Faint blueprint grid backdrop for the hero */
+@utility bg-grid-faint {
+  background-image:
+    linear-gradient(to right, rgba(125, 211, 252, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(125, 211, 252, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Radial glows used sparingly behind key surfaces */
+@utility glow-cyan {
+  background: radial-gradient(closest-side, rgba(56, 189, 248, 0.14), transparent 70%);
+}
+
+@utility glow-teal {
+  background: radial-gradient(closest-side, rgba(45, 212, 191, 0.12), transparent 70%);
+}
+
+/* Compact mono system tag (JetBrains Mono) */
+@utility sys-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Text gradient for headline emphasis */
+@utility text-glow-cyan {
+  background: linear-gradient(120deg, #f8fafc 20%, #7dd3fc 55%, #38bdf8 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Reduced motion: calm everything, keep content visible */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
