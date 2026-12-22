@@ -1,83 +1,92 @@
-# Launch Readiness — RxLogix showcase site
+# Launch Readiness — RxLogix site
 
-Audit + upgrade pass, December 2026. This file is the handoff: what changed,
-what is enforced technically, and what still needs a human decision.
+Handoff notes: what changed, what is enforced technically, and what still
+needs a human decision. Updated after the multi-page upgrade (Dec 2026).
 
 ## Verification checklist
 
 ```bash
 npm install
-npm run lint   # zero errors
-npm run build  # zero errors
-npm run dev    # http://localhost:3000
+npm run lint    # zero errors
+npm run build   # zero errors (standard)
+EXPORT_MODE=static npm run build   # static export -> next-static-out/
+npm run dev     # http://localhost:3000
 ```
 
 Key flows to click through after any change:
 
-1. Load `/` — hero animates once; KPI chips and asterisks visible.
-2. Click all four lifecycle nodes; switch the role lens — copy swaps.
-3. Narrow to <768px — hamburger menu opens, links navigate, dialog closes.
-4. Tab from the address bar — skip link first, then logo, nav, CTAs; focus
-   rings visible throughout; no trap.
-5. Keyboard through the mobile menu — Esc closes; focus returns to trigger.
-6. Visit `/privacy`, `/terms`, `/cookies`, `/accessibility`, `/contact`,
-   `/no-such-page` (404) — each renders with navbar + footer.
-7. Emulate `prefers-reduced-motion` — entrance and marquee stop; content
-   stays visible.
-8. Disable WebGL — hero panel falls back to the static SVG network.
+1. Load `/` — hero visible immediately (never blank); KPI chips carry † markers.
+2. Click all four lifecycle stages; switch the role lens — copy swaps.
+3. Navigate `/platform → /solutions → /resources → /about → /contact`.
+4. Narrow to <768px — hamburger menu opens, links navigate, dialog closes.
+5. Tab from the address bar — skip link first, focus rings visible, no trap.
+6. Emulate `prefers-reduced-motion` — hero stays fully visible; animations stop.
+7. Disable WebGL — hero panel falls back to the static SVG network.
+8. Visit `/no-such-page` — branded 404 renders.
+9. Watch the devtools console across all of the above — zero errors is the bar.
+
+## The blank-page bug (fixed — keep it fixed)
+
+The original hero entrance pre-hid content and animated it visible. When the
+client `prefers-reduced-motion` snapshot flipped at hydration, the reveal never
+ran and the page rendered blank at `opacity: 0`. The fix is a contract, now
+documented in `hero.tsx`: content is visible by default; pre-hide + timeline
+start happen in the same `requestAnimationFrame` tick; every code path
+(reduced motion, unmount, replay) clears inline styles. Do not reintroduce a
+persistent pre-hide state in any future animation.
+
+## Build modes
+
+- Standard (`npm run build`): full Next build for the contest exports.
+- Static (`EXPORT_MODE=static`): `output: "export"` into `next-static-out/`,
+  used by the Pages workflow. `robots.ts` / `sitemap.ts` carry
+  `export const dynamic = "force-static"`, which is why `cacheComponents` is
+  disabled in `next.config.ts`. `partialPrefetching` is off: on this
+  Next 16.5.3 canary it requested `__next._*.txt` artifacts the build does
+  not emit (console 404 noise).
 
 ## Consent architecture
 
 The site is static: no analytics, no pixels, no tag managers, no chat
-widgets, no map or media embeds, no cookies, no local storage. Nothing can
-execute or persist before consent because nothing runs at all — verified by
-inspection (all fonts self-hosted via `next/font`; every visual is
-first-party SVG/WebGL). If trackers are ever added, a consent gate must ship
-in the same change and the Cookie Policy must be updated first.
+widgets, no cookies, no local storage. Nothing can execute or persist before
+consent because nothing runs at all (fonts self-hosted via `next/font`;
+all visuals first-party). If trackers are ever added, a consent gate must
+ship in the same change and the Cookie Policy updated first.
 
-## Remaining `[TODO]` items — need the owner's confirmation
+## Research basis
 
-- **Deployed domain** — `src/app/layout.tsx` and `src/app/sitemap.ts` use
-  `https://rxlogix.example.com` as `metadataBase`/sitemap origin. Replace on
-  deploy.
-- **Illustrative metrics** — every `*` figure in `src/lib/content.ts` needs
-  verified numbers from the official RxLogix brief before the contest
-  submission; the asterisk + footer note must then be removed together.
-- **Mailing address / phone** — not published on rxlogix.com's indexed pages;
-  footer uses "Miami Beach, FL, USA" from the contest brief. Replace with the
-  full address once confirmed (a third-party listing shows 20801 Biscayne
-  Blvd, Aventura, FL 33180 — unverified, do not publish without checking).
-- **Client references** — the trust marquee lists organization *types*, not
-  clients. Only swap in named references with written clearance, and then
-  only as logos/quotes with permission on file.
-- **Compliance posture** — trust badges are worded as design-target alignment
-  ("GxP-aligned"), never as certifications. Before claiming any certification,
-  get the certificate in hand and change the wording in
-  `src/lib/content.ts`.
-- **Refund/cancellation policy** — not applicable today: the site sells
-  nothing and has no checkout. If commerce is added, a refund/cancellation
-  policy page and its footer link must ship with the checkout flow, along
-  with price/tax/renewal disclosures.
-- **OG image** — `openGraph` currently has no image asset (the export PNGs
-  live outside the app). Add a 1200×630 asset and reference it in
-  `layout.tsx` on deploy.
+All claims are classified on `/resources` with sources:
+- † RxLogix-published vendor figures (60% faster detection, 15–20h per signal
+  cycle, 50% audit-prep, 80% manual work, 75% productivity) — attributed,
+  never presented as verified guarantees.
+- `*` illustrative values in simulated UI previews.
+- Company facts (founded 2010, CEO Raj More) from public profiles.
+rxlogix.com itself blocks non-browser traffic (WAF); research relied on its
+search-engine-indexed pages.
 
-## Legal & IP notes
+## Remaining `[TODO]` items — need the owner
 
-- All page copy, SVG/WebGL visuals, and code are original to this repo or
-  vendored from MIT-licensed component libraries (Magic UI, Motion
-  Primitives, Kokonut, Uilora patterns, shadcn/ui primitives) — see the
-  library table in README.md.
-- Fonts: Plus Jakarta Sans and JetBrains Mono, both OFL, self-hosted by
-  `next/font` (no third-party font requests).
-- No UGC — no DMCA/takedown path is required. If comments/uploads are ever
-  added, add a designated agent contact to `/terms`.
-- Legal pages are drafts for review, not legal advice; have counsel approve
-  the final wording.
+- **Deployed domain**: `rxlogix.example.com` placeholder is rewritten to the
+  Pages URL by the workflow; on a custom domain, update `layout.tsx` and
+  `sitemap.ts` directly.
+- **Enable GitHub Pages** on the repo (Settings → Pages → Source:
+  GitHub Actions) — the workflow deploys on push to `main` once enabled.
+- **Full mailing address / phone**: published listings show 20801 Biscayne
+  Blvd, Aventura, FL 33180 — confirm with the client before publishing.
+- **Brand marks**: the logo is an original placeholder; swap for official
+  RxLogix assets if provided.
+- **Certifications**: only claim GxP / Part 11 / GDPR certification with the
+  certificate in hand (currently worded as alignment targets).
+- **Client references**: only swap in named references with written
+  clearance (currently organization types).
+- **OG image**: add a 1200×630 asset and reference it in `layout.tsx`.
+- **† metrics**: replace with client-verified figures when available; until
+  then they stay attributed to RxLogix's published materials.
+- **Counsel review**: legal pages are drafts; have qualified counsel approve
+  final wording.
 
 ## Security posture
 
 Static output, no server-side input, no forms, no auth, no secrets in the
-repo (`.env*` is gitignored; the only env var is the local dev database URL).
-Rate limiting / CSRF are not applicable while there is no intake endpoint;
-revisit the moment a form or API route is added.
+repo (`.env*` gitignored). Rate limiting / CSRF not applicable while there
+is no intake endpoint; revisit if a form or API route is added.

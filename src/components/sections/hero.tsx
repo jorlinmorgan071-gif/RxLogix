@@ -5,12 +5,18 @@
  * Left: one headline, one line of value, two CTAs, three KPI chips.
  * Right: floating product-preview panel with the three.js signal canvas,
  * Kokonut status pills and a compact command bar — all figures are
- * simulated demo data, labeled as such in the panel. Entrance
- * choreography by Anime.js (isolated refs, cleanup, reduced-motion aware).
+ * simulated demo data, labeled as such in the panel.
+ *
+ * ENTRANCE CHOREOGRAPHY — fail-safe contract (learned the hard way):
+ * content is ALWAYS visible by default; the pre-hide + reveal happens
+ * only inside the same frame/tick that starts the animation, and every
+ * code path (reduced motion, unmount, replay) clears the inline styles.
+ * This component can never leave the page visually blank.
  */
 
 import { useEffect, useRef } from "react";
 import { createTimeline, utils } from "animejs";
+import Link from "next/link";
 import { ArrowRight, Radio, Zap } from "lucide-react";
 import { HERO } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -27,28 +33,62 @@ const KPI_TONE: Record<string, string> = {
   amber: "text-amber-warm",
 };
 
+/** Unconditionally clear entrance inline styles — the safety net. */
+function clearEntrance(scope: HTMLElement | null) {
+  if (!scope) return;
+  for (const el of scope.querySelectorAll<HTMLElement>(
+    "[data-hero-copy] > *, [data-hero-panel]",
+  )) {
+    el.style.opacity = "";
+    el.style.transform = "";
+  }
+}
+
 export function Hero() {
   const root = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
 
   useEffect(() => {
-    if (reduced) return;
     const scope = root.current;
     if (!scope) return;
 
-    const entrance = "[data-hero-copy] > *, [data-hero-panel]";
-    utils.set(entrance, { opacity: 0, translateY: 26 });
+    // Reduced motion (or any non-animatable state): content simply stays
+    // visible. No pre-hide ever happens outside the animation tick.
+    if (reduced) {
+      clearEntrance(scope);
+      return;
+    }
 
-    const tl = createTimeline({
-      defaults: { duration: 720, ease: "outExpo" },
+    let tl: ReturnType<typeof createTimeline> | null = null;
+    let disposed = false;
+
+    // Run after paint: pre-hide + timeline start in the same tick, so
+    // there is no render where content is hidden without an animation
+    // running toward visible.
+    const raf = requestAnimationFrame(() => {
+      if (disposed || !root.current) return;
+      const entrance =
+        "[data-hero-copy] > *, [data-hero-panel]";
+      utils.set(entrance, { opacity: 0, translateY: 26 });
+      tl = createTimeline({ defaults: { duration: 720, ease: "outExpo" } });
+      tl.add(
+        "[data-hero-copy] > *",
+        { opacity: [0, 1], translateY: [26, 0] },
+        90,
+      ).add(
+        "[data-hero-panel]",
+        { opacity: [0, 1], translateY: [30, 0], scale: [0.985, 1] },
+        "-=520",
+      );
     });
-    tl.add("[data-hero-copy] > *", { opacity: [0, 1], translateY: [26, 0] }, 90)
-      .add("[data-hero-panel]", { opacity: [0, 1], translateY: [30, 0], scale: [0.985, 1] }, "-=520");
 
     return () => {
-      tl.pause();
-      tl.revert();
-      utils.set(entrance, { opacity: "", translateY: "" });
+      disposed = true;
+      cancelAnimationFrame(raf);
+      tl?.pause();
+      tl?.revert();
+      // Always sweep inline styles even if revert misbehaves.
+      clearEntrance(scope);
     };
   }, [reduced]);
 
@@ -57,9 +97,11 @@ export function Hero() {
       ref={root}
       className="relative overflow-hidden pt-28 pb-16 sm:pt-32 lg:pb-24"
     >
-      {/* Backdrop: faint blueprint grid */}
+      {/* Backdrop: faint blueprint grid + two restrained glows (signature look) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 bg-grid-faint [mask-image:radial-gradient(ellipse_75%_65%_at_50%_35%,black,transparent)]" />
+        <div className="absolute -top-40 -left-40 size-[560px] glow-cyan" />
+        <div className="absolute -right-52 bottom-0 size-[520px] glow-teal" />
       </div>
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-[1.05fr_0.95fr]">
@@ -71,7 +113,7 @@ export function Hero() {
           </span>
 
           <h1 className="max-w-[13ch] text-balance text-[44px] leading-[1.04] font-extrabold tracking-tight text-alabaster sm:text-[58px]">
-            Enterprise <span className="text-precision-400">AI</span> for Drug Safety
+            Enterprise <span className="text-glow-cyan">AI</span> for Drug Safety
           </h1>
 
           <p className="max-w-[46ch] text-[16.5px] leading-relaxed text-mist">
@@ -80,13 +122,13 @@ export function Hero() {
 
           <div className="flex flex-wrap items-center gap-3">
             <Button asChild size="lg">
-              <a href="#cta">
+              <Link href="/contact">
                 {HERO.primaryCta}
                 <ArrowRight />
-              </a>
+              </Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <a href="#platform">{HERO.secondaryCta}</a>
+              <Link href="/platform">{HERO.secondaryCta}</Link>
             </Button>
           </div>
 

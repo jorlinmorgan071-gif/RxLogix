@@ -5,6 +5,7 @@
  * verified business identity and legal links.
  */
 
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import {
   BRAND,
@@ -41,10 +42,10 @@ export function FooterCta() {
           </p>
  <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Button asChild size="lg">
-              <a href={`mailto:${CONTACT.emailSales}?subject=RxLogix%20demo%20request`}>
+              <Link href="/contact">
                 Request Demo
                 <ArrowRight aria-hidden="true" className="size-4" />
-              </a>
+              </Link>
             </Button>
           </div>
           <p className="mt-4 font-mono text-[10.5px] text-mist-dark">
@@ -58,7 +59,7 @@ export function FooterCta() {
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10">
           <div className="flex flex-col items-start justify-between gap-6 sm:flex-row">
             <div className="flex flex-col gap-3">
-              <Logo />
+              <Link href="/" aria-label="RxLogix home" className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-precision-500/60"><Logo /></Link>
               <address className="not-italic">
                 <p className="text-[12.5px] leading-relaxed text-mist-dark">
                   {BRAND.legalName}
@@ -89,24 +90,24 @@ export function FooterCta() {
             >
               <div className="flex flex-wrap gap-x-7 gap-y-3">
                 {FOOTER_LINKS.map((l) => (
-                  <a
+                  <Link
                     key={l.href}
                     href={l.href}
                     className="rounded-sm text-[13px] font-medium text-mist transition-colors hover:text-alabaster focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-precision-500/60"
                   >
                     {l.label}
-                  </a>
+                  </Link>
                 ))}
               </div>
               <div className="flex flex-wrap gap-x-7 gap-y-3">
                 {LEGAL_LINKS.map((l) => (
-                  <a
+                  <Link
                     key={l.href}
                     href={l.href}
                     className="rounded-sm text-[13px] text-mist-dark transition-colors hover:text-alabaster focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-precision-500/60"
                   >
                     {l.label}
-                  </a>
+                  </Link>
                 ))}
               </div>
             </nav>
