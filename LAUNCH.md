@@ -8,10 +8,16 @@ needs a human decision. Updated after the multi-page upgrade (Dec 2026).
 ```bash
 npm install
 npm run lint    # zero errors
+npx tsc --noEmit          # clean
 npm run build   # zero errors (standard)
 EXPORT_MODE=static npm run build   # static export -> next-static-out/
 npm run dev     # http://localhost:3000
 ```
+
+**Server discipline**: `next start` must be restarted after every
+`rm -rf .next && npm run build` — a stale server serving a changed disk
+causes 500s on every chunk (looks like a broken, unstyled page: the
+"stuck stats" incident of Dec 2026 was exactly this).
 
 Key flows to click through after any change:
 
@@ -24,6 +30,23 @@ Key flows to click through after any change:
 7. Disable WebGL — hero panel falls back to the static SVG network.
 8. Visit `/no-such-page` — branded 404 renders.
 9. Watch the devtools console across all of the above — zero errors is the bar.
+
+## Motion/perf upgrade (Dec 2026)
+
+- `partialPrefetching: false` + `cacheComponents: false` in next.config.ts:
+  on Next 16.5.3 the per-segment prefetcher requests `__next._*.txt`
+  artifacts from the standard server, which does not emit them (console 404
+  noise on every route change). The static export emits them and is clean.
+- Hero three.js scene: one InstancedMesh (46 nodes) + one merged
+  LineSegments lattice = 2 draw calls. Idle FPS went 17 → 60 in
+  software-GL. dpr clamped [1,1.5], antialias off, `frameloop="demand"`
+  under reduced motion.
+- New: `motion` (counters/reveals), `lenis` (smooth scroll, off under
+  reduced motion), `embla-carousel-react` + autoplay (product tour on
+  /platform). Glass system in globals.css (`.sheen`, `.panel`,
+  `.card-lift`); buttons rewritten with dark-glass shadows + press scale.
+- Touch targets: all interactive elements ≥40px (menu 44px). Verified at
+  375px; no horizontal overflow at 375/768/1024/1280 on all routes.
 
 ## The blank-page bug (fixed — keep it fixed)
 

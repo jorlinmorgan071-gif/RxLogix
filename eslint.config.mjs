@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Static-export output (built by CI) — never lint build artifacts.
+    "next-static-out/**",
   ]),
 ]);
 

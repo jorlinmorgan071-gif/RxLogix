@@ -45,7 +45,7 @@ export function Navbar() {
         >
           <Link
             href="/"
-            className="rounded-md outline-none focus-visible:ring-2 focus-visible:ring-precision-500/60"
+            className="inline-flex min-h-10 items-center px-1 py-1 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-precision-500/60"
           >
             <Logo />
           </Link>
@@ -55,7 +55,7 @@ export function Navbar() {
             ))}
           </div>
           <div className="flex items-center gap-2.5">
-            <Button asChild size="sm" className="h-9 rounded-full px-4">
+            <Button asChild size="sm" className="h-10 rounded-full px-4">
               <Link href="/contact">
                 Request Demo
                 <ArrowRight aria-hidden="true" className="size-3.5" />
@@ -66,7 +66,7 @@ export function Navbar() {
                 <button
                   type="button"
                   aria-label="Open site menu"
-                  className="inline-flex size-9 items-center justify-center rounded-lg border border-hairline bg-graphite-800/60 text-mist outline-none transition-colors hover:border-hairline-strong hover:text-alabaster focus-visible:ring-2 focus-visible:ring-precision-500/60 md:hidden"
+                  className="inline-flex size-11 items-center justify-center rounded-lg border border-hairline bg-graphite-800/60 text-mist outline-none transition-[transform,background-color,border-color] duration-300 [transition-timing-function:var(--ease-smooth)] hover:border-hairline-strong hover:bg-graphite-800 hover:text-alabaster focus-visible:ring-2 focus-visible:ring-precision-500/60 active:scale-[0.94] md:hidden"
                 >
                   <Menu aria-hidden="true" className="size-4" />
                 </button>

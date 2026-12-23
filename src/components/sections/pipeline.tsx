@@ -248,10 +248,11 @@ export function Pipeline() {
                   aria-current={isActive ? "step" : undefined}
                   aria-label={`View ${n.title} stage`}
                   className={cn(
-                    "group relative flex h-full w-full flex-col gap-2 rounded-xl border p-4 text-left outline-none transition-all duration-200",
-                    "focus-visible:ring-2 focus-visible:ring-precision-500/60",
+                    "group relative flex h-full w-full flex-col gap-2 rounded-xl border p-4 text-left outline-none",
+                    "transition-[transform,background-color,border-color,box-shadow] duration-300 [transition-timing-function:var(--ease-smooth)]",
+                    "focus-visible:ring-2 focus-visible:ring-precision-500/60 active:scale-[0.98]",
                     isActive
-                      ? "border-precision-500/45 bg-graphite-800 shadow-[0_16px_36px_-16px_rgba(56,189,248,0.35)]"
+                      ? "border-precision-500/45 bg-graphite-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_16px_36px_-16px_rgba(56,189,248,0.35)]"
                       : "border-hairline bg-graphite-800/45 hover:border-hairline-strong hover:bg-graphite-800/80",
                   )}
                 >

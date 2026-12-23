@@ -59,7 +59,7 @@ export function FooterCta() {
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10">
           <div className="flex flex-col items-start justify-between gap-6 sm:flex-row">
             <div className="flex flex-col gap-3">
-              <Link href="/" aria-label="RxLogix home" className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-precision-500/60"><Logo /></Link>
+              <Link href="/" aria-label="RxLogix home" className="inline-flex min-h-10 items-center px-1 py-1 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-precision-500/60"><Logo /></Link>
               <address className="not-italic">
                 <p className="text-[12.5px] leading-relaxed text-mist-dark">
                   {BRAND.legalName}
@@ -69,14 +69,14 @@ export function FooterCta() {
                 </p>
                 <p className="mt-1 text-[12.5px] leading-relaxed text-mist-dark">
                   <a
-                    className="rounded-sm text-mist transition-colors hover:text-alabaster focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-precision-500/60"
+                    className="inline-flex min-h-10 items-center rounded-sm px-1 text-mist transition-colors hover:text-alabaster focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-precision-500/60"
                     href={`mailto:${CONTACT.emailInfo}`}
                   >
                     {CONTACT.emailInfo}
                   </a>{" "}
                   ·{" "}
                   <a
-                    className="rounded-sm text-mist transition-colors hover:text-alabaster focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-precision-500/60"
+                    className="inline-flex min-h-10 items-center rounded-sm px-1 text-mist transition-colors hover:text-alabaster focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-precision-500/60"
                     href={`mailto:${CONTACT.emailSales}`}
                   >
                     {CONTACT.emailSales}
@@ -93,7 +93,7 @@ export function FooterCta() {
                   <Link
                     key={l.href}
                     href={l.href}
-                    className="rounded-sm text-[13px] font-medium text-mist transition-colors hover:text-alabaster focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-precision-500/60"
+                    className="inline-flex min-h-10 items-center rounded-sm px-1 text-[13px] font-medium text-mist transition-colors hover:text-alabaster focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-precision-500/60"
                   >
                     {l.label}
                   </Link>
@@ -104,7 +104,7 @@ export function FooterCta() {
                   <Link
                     key={l.href}
                     href={l.href}
-                    className="rounded-sm text-[13px] text-mist-dark transition-colors hover:text-alabaster focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-precision-500/60"
+                    className="inline-flex min-h-10 items-center rounded-sm px-1 text-[13px] text-mist-dark transition-colors hover:text-alabaster focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-precision-500/60"
                   >
                     {l.label}
                   </Link>

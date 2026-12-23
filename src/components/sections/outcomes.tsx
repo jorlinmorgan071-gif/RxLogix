@@ -9,6 +9,7 @@
 
 import { OUTCOMES } from "@/lib/content";
 import { cn } from "@/lib/utils";
+import { MotionCount, MotionReveal } from "@/components/motion/motion-bits";
 
 /* Micro-previews — quiet, instrument-grade visuals */
 
@@ -117,25 +118,24 @@ export function Outcomes() {
         </div>
 
         <div className="grid gap-5 md:grid-cols-3">
-          {OUTCOMES.map((o) => {
+          {OUTCOMES.map((o, i) => {
             const Preview = PREVIEW[o.preview];
             return (
-              <article
-                key={o.id}
-                className="panel group flex flex-col gap-5 rounded-2xl p-6 transition-colors duration-300 hover:border-hairline-strong"
-              >
-                <div className="flex h-24 items-center justify-center rounded-xl border border-hairline bg-obsidian-900/55 p-3">
-                  <Preview />
-                </div>
-                <div>
-                  <p className="sys-tag text-mist-dark">{o.eyebrow}</p>
-                  <p className="mt-2 text-[40px] font-extrabold leading-none tracking-tight text-alabaster tabular-nums">
-                    {o.metric}
-                  </p>
-                  <p className="mt-1.5 text-[12.5px] text-precision-400">{o.metricLabel}</p>
-                </div>
-                <p className="text-[13.5px] leading-relaxed text-mist">{o.outcome}</p>
-              </article>
+              <MotionReveal key={o.id} delay={i * 0.08}>
+                <article className="panel card-lift group flex h-full flex-col gap-5 rounded-2xl p-6 transition-colors duration-300 hover:border-hairline-strong">
+                  <div className="flex h-24 items-center justify-center rounded-xl border border-hairline bg-obsidian-900/55 p-3">
+                    <Preview />
+                  </div>
+                  <div>
+                    <p className="sys-tag text-mist-dark">{o.eyebrow}</p>
+                    <p className="mt-2 text-[40px] font-extrabold leading-none tracking-tight text-alabaster tabular-nums">
+                      <MotionCount value={o.metric} duration={1.2} />
+                    </p>
+                    <p className="mt-1.5 text-[12.5px] text-precision-400">{o.metricLabel}</p>
+                  </div>
+                  <p className="text-[13.5px] leading-relaxed text-mist">{o.outcome}</p>
+                </article>
+              </MotionReveal>
             );
           })}
         </div>

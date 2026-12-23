@@ -26,7 +26,7 @@ export function KokonutQuickAction({
     <button
       type="button"
       className={cn(
-        "group/qa inline-flex h-8 items-center gap-2 rounded-full border border-hairline",
+        "group/qa inline-flex h-10 items-center gap-2 rounded-full border border-hairline",
         "bg-graphite-800/80 px-3 text-[12.5px] font-medium text-mist",
         "transition-colors duration-150 outline-none",
         "hover:border-hairline-strong hover:bg-graphite-700 hover:text-alabaster",

@@ -11,6 +11,38 @@ import { PageHero } from "@/components/sections/page-hero";
 import { FooterCta } from "@/components/sections/footer-cta";
 import { BorderBeam } from "@/components/magicui/border-beam";
 import { KokonutStatusPill } from "@/components/kokonut/status-pill";
+import { ProductTour, type TourSlide } from "@/components/motion/product-tour";
+
+const TOUR_SLIDES: TourSlide[] = [
+  {
+    id: "slide-intake",
+    eyebrow: "tour · 01",
+    title: "A case lands. The platform does the paperwork.",
+    body: "Intake automation reads every channel — E2B gateways, call centers, literature, medical inquiries — extracts the fields, flags duplicates and hands the reviewer a prepared case, not a blank form.",
+    chips: ["E2B(R3)", "CIOMS I", "auto-extract 96%*", "dedupe"],
+  },
+  {
+    id: "slide-triage",
+    eyebrow: "tour · 02",
+    title: "Priority is computed, not guessed.",
+    body: "Every case is scored against severity, expectedness and the submission clock per regulator. Reviewers open the day pre-ranked; nothing urgent hides at the bottom of the queue.",
+    chips: ["P1–P3", "SLA clocks", "risk-ranked"],
+  },
+  {
+    id: "slide-signal",
+    eyebrow: "tour · 03",
+    title: "Signals surface with their evidence attached.",
+    body: "Disproportionality analytics and AI models scan the cumulative dataset. Safety physicians review AI-ranked candidates with complete evidence trails — validation decisions document themselves.",
+    chips: ["18.4M refs*", "confidence 0.93*", "evidence trails"],
+  },
+  {
+    id: "slide-submission",
+    eyebrow: "tour · 04",
+    title: "Submissions leave only when they are clean.",
+    body: "Gateway validations check schema, narrative completeness and causality before anything is transmitted. Acknowledgements are reconciled automatically; the audit trail closes itself.",
+    chips: ["zero rejections*", "audit trail", "auto-ack"],
+  },
+];
 
 export const metadata: Metadata = {
   title: "Platform — RxLogix Safety Platform",
@@ -28,6 +60,27 @@ export default function PlatformPage() {
           title="One safety platform. Every step of the lifecycle."
           lede="RxLogix&#39;s product suite covers pharmacovigilance end to end — case intake, signal detection, aggregate reporting, submission and the data warehouse behind it all. Every product lists below with what it actually does."
         />
+
+        {/* Embla product tour — swipe/drag, autoplay (reduced-motion aware) */}
+        <section className="relative py-10 lg:py-14">
+          <div className="mx-auto max-w-6xl px-5">
+            <div className="mb-6 flex items-end justify-between gap-4">
+              <div>
+                <span className="sys-tag text-precision-400">the 30-second tour</span>
+                <h2 className="mt-2 text-[24px] font-bold tracking-tight text-alabaster sm:text-[28px]">
+                  Watch the lifecycle, end to end.
+                </h2>
+              </div>
+              <span className="hidden font-mono text-[10.5px] text-mist-dark sm:block">
+                swipe / drag · values simulated
+              </span>
+            </div>
+            <ProductTour slides={TOUR_SLIDES} />
+            <p className="mt-4 font-mono text-[10.5px] text-mist-dark">
+              * illustrative values in simulated previews — see /resources.
+            </p>
+          </div>
+        </section>
 
         {/* PVOne.AI band */}
         <section className="relative py-10 lg:py-14">
@@ -89,7 +142,7 @@ export default function PlatformPage() {
             </p>
             <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {PLATFORM_PRODUCTS.map((prod) => (
-                <li key={prod.id} className="panel flex flex-col rounded-2xl p-6">
+                <li key={prod.id} className="panel card-lift flex flex-col rounded-2xl p-6">
                   <span className="sys-tag text-mist-dark">{prod.category}</span>
                   <h3 className="mt-2 text-[19px] font-bold tracking-tight text-alabaster">
                     {prod.name}

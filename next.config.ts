@@ -11,12 +11,12 @@ const isStatic = process.env.EXPORT_MODE === "static";
 const nextConfig: NextConfig = {
   // cacheComponents removed: it conflicts with the `export const dynamic =
   // "force-static"` segment configs robots/sitemap need for static export.
-  // partialPrefetching removed: on this Next 16.5.3 canary it requests
-  // `__next._*.txt` segment artifacts the build does not emit (console 404
-  // noise). Neither is needed — every page on this site is static.
-  ...(isStatic ? { output: "export", distDir: "next-static-out" } : {}),
-  // Static export cannot emit dynamic server routes; robots/sitemap switch
-  // to `export const dynamic = "force-static"` and are prerendered.
+  // partialPrefetching explicitly OFF: it is on by default in Next 16 and
+  // requests `__next._*.txt` segment artifacts this build does not emit —
+  // every route change then logs console 404s. The pages here are tiny;
+  // full prefetch of the RSC payload is fast enough.
+  cacheComponents: false,
+  partialPrefetching: false,
   ...(isStatic ? { output: "export", distDir: "next-static-out" } : {}),
   turbopack: {
     rules: {

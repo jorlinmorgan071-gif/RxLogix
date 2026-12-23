@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -74,7 +75,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${jakarta.variable} ${jetbrains.variable}`}>
       <body className="font-sans antialiased">
-        {children}
+        <SmoothScroll>{children}</SmoothScroll>
         <script
           type="application/ld+json"
           // Static, first-party JSON-LD — no external request.

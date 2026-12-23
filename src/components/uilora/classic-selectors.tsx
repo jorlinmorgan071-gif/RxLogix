@@ -52,7 +52,7 @@ export function PillSegmented<T extends string>({
               aria-pressed={active}
               onClick={() => onChange(opt.id)}
               className={cn(
-                "relative h-8 rounded-full px-3.5 text-[12.5px] font-medium outline-none",
+                "relative h-10 rounded-full px-4 text-[12.5px] font-medium outline-none",
                 "transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-precision-500/60",
                 active ? "text-obsidian-950" : "text-mist hover:text-alabaster",
               )}

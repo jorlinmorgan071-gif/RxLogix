@@ -25,6 +25,7 @@ import { SignalCanvas } from "@/components/three/signal-canvas";
 import { KokonutStatusPill } from "@/components/kokonut/status-pill";
 import { KokonutQuickAction } from "@/components/kokonut/quick-action";
 import { KokonutCommandBar } from "@/components/kokonut/command-bar";
+import { MotionCount } from "@/components/motion/motion-bits";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 const KPI_TONE: Record<string, string> = {
@@ -136,7 +137,7 @@ export function Hero() {
             {HERO.kpis.map((kpi) => (
               <div
                 key={kpi.label}
-                className="panel-flat rounded-xl px-3.5 py-3"
+                className="panel-flat sheen card-lift rounded-xl px-3.5 py-3"
               >
                 <dt className="sr-only">{kpi.label}</dt>
                 <dd
@@ -145,7 +146,7 @@ export function Hero() {
                     KPI_TONE[kpi.tone],
                   )}
                 >
-                  {kpi.value}
+                  <MotionCount value={kpi.value} duration={1.15} />
                 </dd>
                 <dd className="mt-1.5 text-[11.5px] leading-tight text-mist-dark">
                   {kpi.label}

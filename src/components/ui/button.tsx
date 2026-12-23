@@ -1,8 +1,11 @@
 "use client";
 
 /**
- * shadcn/ui — Button (https://ui.shadcn.com, MIT)
- * Canonical shadcn button, themed for the RxLogix obsidian design system.
+ * shadcn/ui — Button (https://ui.shadcn.com, MIT), themed dark-glass.
+ * All variants share the tactile system: layered translucency, specular
+ * inset highlight, hairline border, sheen sweep on hover, press scale.
+ * GPU-composited only (transform/opacity) — never width/height/filter
+ * on interaction.
  */
 
 import * as React from "react";
@@ -11,21 +14,27 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-precision-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian-950 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 active:translate-y-px",
+  "sheen group/btn relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold outline-none select-none "
+  + "transition-[transform,box-shadow,background-color,border-color] duration-300 [transition-timing-function:var(--ease-smooth)] "
+  + "focus-visible:ring-2 focus-visible:ring-precision-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian-950 "
+  + "disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 "
+  + "active:scale-[0.98]",
   {
     variants: {
       variant: {
+        // Primary — luminous cyan glass (the one saturated surface on the site)
         default:
-          "bg-precision-500 text-obsidian-950 shadow-[0_8px_24px_-8px_rgba(56,189,248,0.55)] hover:bg-precision-400 hover:shadow-[0_10px_28px_-8px_rgba(56,189,248,0.65)]",
+          "border border-precision-300/40 bg-precision-500/90 text-obsidian-950 backdrop-blur-xl",
+        // Secondary — dark glass per spec
         outline:
-          "border border-hairline-strong bg-graphite-800/60 text-alabaster hover:border-precision-500/50 hover:bg-graphite-700",
-        ghost: "text-mist hover:bg-graphite-800 hover:text-alabaster",
+          "border border-white/15 bg-white/[0.06] text-alabaster backdrop-blur-xl hover:border-precision-500/40 hover:bg-white/[0.09]",
+        ghost: "text-mist hover:text-alabaster hover:bg-white/[0.06] active:bg-white/[0.08]",
         link: "text-precision-400 underline-offset-4 hover:underline",
       },
       size: {
         default: "h-10 px-5",
-        sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-12 rounded-xl px-7 text-[15px]",
+        sm: "h-8 rounded-lg px-3 text-xs",
+        lg: "h-12 px-7 text-[15px]",
         icon: "size-10",
       },
     },
@@ -36,18 +45,35 @@ const buttonVariants = cva(
   },
 );
 
+/* Deep-glass shadows per variant (kept here, not in cva, for readability) */
+const GLASS_SHADOWS: Record<string, string> = {
+  default:
+    "shadow-[inset_0_1px_0_rgba(255,255,255,0.35),inset_0_-1px_0_rgba(7,11,18,0.18),0_8px_24px_-10px_rgba(56,189,248,0.55)] " +
+    "hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.45),inset_0_-1px_0_rgba(7,11,18,0.18),0_12px_32px_-10px_rgba(56,189,248,0.7)]",
+  outline:
+    "shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_10px_28px_-12px_rgba(2,6,16,0.9)] " +
+    "hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_14px_36px_-12px_rgba(2,6,16,1)]",
+  ghost: "",
+  link: "",
+};
+
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "size">,
     VariantProps<typeof buttonVariants> {
   asChild?: boolean;
 }
 
 function Button({ className, variant, size, asChild = false, ...props }: ButtonProps) {
   const Comp = asChild ? Slot : "button";
+  const v = variant ?? "default";
   return (
     <Comp
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(
+        buttonVariants({ variant, size }),
+        GLASS_SHADOWS[v],
+        className,
+      )}
       {...props}
     />
   );
