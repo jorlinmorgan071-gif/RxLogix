@@ -8,6 +8,12 @@ import type { NextConfig } from "next";
  */
 const isStatic = process.env.EXPORT_MODE === "static";
 
+// GitHub Pages project sites serve under /<repo>/ — the static export must
+// prefix every asset and link with it or the page ships as bare HTML with
+// 404-ing CSS/JS (the exact "unstyled stuck stats" failure mode, in prod).
+// PAGES_BASE_PATH lets CI override it; default is this repo's name.
+const pagesBasePath = process.env.PAGES_BASE_PATH || "/RxLogix";
+
 const nextConfig: NextConfig = {
   // cacheComponents removed: it conflicts with the `export const dynamic =
   // "force-static"` segment configs robots/sitemap need for static export.
@@ -17,7 +23,16 @@ const nextConfig: NextConfig = {
   // full prefetch of the RSC payload is fast enough.
   cacheComponents: false,
   partialPrefetching: false,
-  ...(isStatic ? { output: "export", distDir: "next-static-out" } : {}),
+  ...(isStatic
+    ? {
+        output: "export",
+        distDir: "next-static-out",
+        // Serve every route as <route>/index.html — the canonical GitHub
+        // Pages form; no reliance on the host's .html fallback.
+        trailingSlash: true,
+        basePath: pagesBasePath,
+      }
+    : {}),
   turbopack: {
     rules: {
       "*.css": {

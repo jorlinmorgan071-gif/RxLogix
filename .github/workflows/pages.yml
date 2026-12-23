@@ -27,6 +27,11 @@ jobs:
         id: pages_url
         run: |
           echo "url=https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" >> "$GITHUB_OUTPUT"
+      # The static export prefixes assets/links with /<repo>/ (next.config.ts
+      # reads PAGES_BASE_PATH). Derived from the live repo name so a rename
+      # never ships a broken site.
+      - name: Set base path
+        run: echo "PAGES_BASE_PATH=/${{ github.event.repository.name }}" >> "$GITHUB_ENV"
       - run: npm ci
       - run: npm run lint
       - name: Build (static export)
